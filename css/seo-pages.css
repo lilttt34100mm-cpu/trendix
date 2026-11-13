@@ -1,0 +1,46 @@
+/* Trendix — static SEO pages (apps/ and apps/<id>/), built by tools/build-seo-pages.mjs */
+.seo-page { font-family: "Cairo", sans-serif; background: var(--bg); color: var(--text); }
+.sp-header { position: sticky; top: 0; z-index: 10; background: rgba(9,12,20,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-soft); }
+.sp-header-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 64px; }
+.sp-nav { display: flex; align-items: center; gap: var(--space-md); }
+.sp-nav > a:not(.btn) { color: var(--text-muted); font-weight: 600; text-decoration: none; }
+.sp-nav > a:not(.btn):hover { color: var(--text); }
+.sp-main { padding-block: var(--space-lg) var(--space-2xl); max-width: 880px; }
+.sp-crumbs { font-size: 14px; color: var(--text-dim); margin-bottom: var(--space-lg); }
+.sp-crumbs a { color: var(--text-muted); text-decoration: none; }
+.sp-crumbs span { margin-inline: 4px; }
+.sp-hero { display: flex; gap: var(--space-md); align-items: flex-start; margin-bottom: var(--space-xl); }
+.sp-logo { width: 72px; height: 72px; object-fit: contain; flex: none; padding: 10px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); }
+.sp-hero h1 { font-size: clamp(26px, 5vw, 40px); line-height: 1.25; font-weight: 800; margin: 0 0 var(--space-sm); }
+.sp-lead { font-size: 17px; color: var(--text); line-height: 1.8; margin: 0 0 var(--space-xs); }
+.sp-sub { color: var(--text-muted); margin: 0; }
+.sp-block { margin-top: var(--space-xl); }
+.sp-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 var(--space-md); }
+.sp-plans { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-sm); }
+.sp-plan { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: var(--space-md); padding: var(--space-md); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.sp-price { font-size: 22px; font-weight: 800; }
+.sp-note { color: var(--text-dim); font-size: 14px; margin-top: var(--space-sm); }
+.sp-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: var(--space-sm); }
+.sp-steps li { counter-increment: s; display: grid; grid-template-columns: 36px minmax(0,1fr); column-gap: var(--space-sm); padding: var(--space-md); background: var(--surface); border-radius: var(--radius-md); }
+.sp-steps li::before { content: counter(s); grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--grad-brand); color: #06101f; }
+.sp-steps span { color: var(--text-muted); }
+.sp-faq { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-md); margin-bottom: var(--space-sm); }
+.sp-faq summary { font-weight: 700; cursor: pointer; }
+.sp-faq p { color: var(--text-muted); margin: var(--space-sm) 0 0; line-height: 1.8; }
+.sp-related { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.sp-related a { display: inline-block; padding: 8px 14px; border-radius: var(--radius-pill); background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 14px; }
+.sp-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-sm); }
+.sp-card { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text); text-decoration: none; }
+.sp-card:hover { border-color: rgba(59,130,246,0.5); background: var(--surface-hover); }
+.sp-card img { width: 40px; height: 40px; object-fit: contain; flex: none; }
+.sp-card span { display: flex; flex-direction: column; }
+.sp-card small { color: var(--text-muted); }
+.sp-footer { border-top: 1px solid var(--border-soft); background: var(--bg-alt); padding-block: var(--space-lg); color: var(--text-muted); font-size: 14px; }
+.sp-footer a { color: var(--text); }
+.sp-dim { color: var(--text-dim); font-size: 13px; }
+@media (max-width: 600px) {
+  .sp-nav > a:not(.btn) { display: none; }
+  .sp-hero { flex-direction: column; }
+  .sp-plan { grid-template-columns: minmax(0,1fr) auto; }
+  .sp-plan .btn { grid-column: 1 / -1; justify-content: center; }
+}

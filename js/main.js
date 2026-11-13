@@ -49,7 +49,6 @@
     try {
       const saved = localStorage.getItem("trendix-lang");
       if (saved === "en" || saved === "ar") lang = saved;
-      else if (navigator.language && navigator.language.toLowerCase().startsWith("en")) lang = "en";
     } catch (e) {}
     applyLanguage(lang);
 

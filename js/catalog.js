@@ -304,7 +304,15 @@
 
       const name = document.createElement("div");
       name.className = "product-name";
-      name.textContent = product.name;
+      if (typeof SEO_PAGES !== "undefined" && SEO_PAGES.indexOf(product.id) !== -1) {
+        const link = document.createElement("a");
+        link.href = "apps/" + product.id + "/";
+        link.textContent = product.name;
+        link.className = "product-link";
+        name.appendChild(link);
+      } else {
+        name.textContent = product.name;
+      }
       card.appendChild(name);
 
       const catObj = CATEGORIES.find((c) => c.key === product.category);
