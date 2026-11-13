@@ -18,8 +18,8 @@ const WA_MESSAGES = {
 
 const I18N = {
   en: {
-    "meta.title": "Trendix — Every app, no card needed. Order on WhatsApp.",
-    "meta.desc": "Trendix gets you subscriptions and top-ups for Netflix, Spotify, ChatGPT and more — no international card required. Message us on WhatsApp and we handle the rest, by hand.",
+    "meta.title": "Trendix | Every App, No Visa Needed, Up to 90% Off",
+    "meta.desc": "ChatGPT, Netflix, Canva, CapCut and 50+ more apps without an international card, for less than the official price. Order on WhatsApp and we handle the activation.",
     "nav.how": "How it works",
     "nav.catalog": "Catalog",
     "nav.why": "Why Trendix",
@@ -111,8 +111,8 @@ const I18N = {
     "wa.float": "Chat on WhatsApp"
   },
   ar: {
-    "meta.title": "ترينديكس — أي تطبيق، بدون بطاقة. اطلب عبر واتساب.",
-    "meta.desc": "ترينديكس بيوفرلك اشتراكات وشحن لنتفليكس، سبوتيفاي، تشات جي بي تي وغيرها — بدون بطاقة عالمية. راسلنا عبر واتساب ونحن نتكفل بالباقي يدويًا.",
+    "meta.title": "ترينديكس | اشترك بكل التطبيقات بدون فيزا وبخصم يصل إلى 90%",
+    "meta.desc": "ChatGPT وNetflix وCanva وCapCut وأكثر من 50 تطبيقًا، من دون بطاقة دولية وبأسعار أوفر من الرسمية. أرسل طلبك على واتساب ونتكفّل نحن بالتفعيل.",
     "nav.how": "كيف تطلب",
     "nav.catalog": "الكتالوج",
     "nav.why": "لماذا ترينديكس",
