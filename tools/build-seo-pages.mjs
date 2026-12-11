@@ -105,10 +105,10 @@ function productPage(p) {
   const c = COPY[p.id];
   const url = `${SITE}/apps/${p.id}/`;
   const from = minPrice(p);
-  const title = `اشتراك ${p.name} بدون فيزا | ترينديكس`;
+  const title = c.title || `اشتراك ${p.name} بدون فيزا | ترينديكس`;
   const desc = `اشترك في ${p.name} (${c.ar}) من دون بطاقة دولية، ابتداءً من $${from}. اطلب على واتساب وادفع بالطريقة المتوفرة لديك، ونفعّله لك غالبًا في اليوم نفسه.`;
   const img = p.logo ? `${SITE}/assets/icons/${p.logo}` : `${SITE}/assets/og-image.jpg`;
-  const faq = faqFor(p);
+  const faq = [...(c.faq || []), ...faqFor(p)];
   const related = PRODUCTS.filter((x) => x.category === p.category && x.id !== p.id && pages.includes(x)).slice(0, 6);
 
   const plans = p.plans.map((pl) => `
@@ -123,13 +123,19 @@ function productPage(p) {
   <section class="sp-hero">
     ${p.logo ? `<img class="sp-logo" src="/assets/icons/${esc(p.logo)}" alt="شعار ${esc(p.name)}" width="72" height="72">` : ""}
     <div>
-      <h1>اشتراك ${esc(p.name)} بدون فيزا</h1>
+      <h1>${esc(c.h1 || `اشتراك ${p.name} بدون فيزا`)}</h1>
       <p class="sp-lead">${esc(c.pitch)}</p>
       <p class="sp-sub">${esc(c.ar)} · ${esc(catName(p.category))} · ابتداءً من <strong><bdi dir="ltr">$${from}</bdi></strong></p>
     </div>
   </section>
 
-  <section class="sp-block" aria-labelledby="plans">
+${c.gets ? `
+  <section class="sp-block" aria-labelledby="gets">
+    <h2 id="gets">ماذا تحصل عليه مع ${esc(p.name)}؟</h2>
+    <ul class="sp-gets">${c.gets.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
+    <p class="sp-note">المزايا تحددها الشركة المالكة للتطبيق وقد تتغيّر، ونؤكد لك تفاصيل خطتك قبل الدفع.</p>
+  </section>
+` : ""}  <section class="sp-block" aria-labelledby="plans">
     <h2 id="plans">الخطط والأسعار</h2>
     <ul class="sp-plans">${plans}
     </ul>
